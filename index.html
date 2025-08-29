@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dice Game</title>
+  <style>
+    /* (same styles as your original) */
+    body { 
+        font-family: Arial, sans-serif; 
+        text-align: center; 
+        background: black; 
+        padding: 30px; 
+    }
+    h1 { 
+        color: #333; 
+    }
+    .dice-container { 
+        display: flex; 
+        justify-content: center; 
+        margin: 20px 0; 
+    }
+    .dice { 
+        background: black; 
+        padding: 20px; 
+        margin: 10px; 
+        border-radius: 10px; 
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+    }
+    .dice img { 
+        width: 100px; 
+        height: 100px; 
+    }
+    button { 
+        background: #333; 
+        color: white; border: 
+        none; padding: 12px 24px; 
+        border-radius: 8px; 
+        cursor: pointer; 
+        font-size: 16px; 
+        margin-top: 15px;
+     }
+    button:hover { 
+        background: #555; 
+    }
+    #result { 
+        margin-top: 20px; 
+        font-size: 20px; 
+        font-weight: bold; 
+        color: white; 
+    }
+    .rules { 
+        margin-top: 40px; 
+        padding: 20px; 
+        text-align: left; 
+        max-width: 600px; 
+        margin-left: auto;
+        margin-right: auto;
+        background: #fff; 
+        border-radius: 10px; 
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+    }
+  </style>
+</head>
+<body>
+  <h1 style="color: gray;">🎲 Dice Game 🎲</h1>
+  <div class="dice-container">
+    <div class="dice">
+      <h2 style="color:gray;">Player 1</h2>
+      <img id="dice1" src="images/dice.webp" alt="Dice 1">
+    </div>
+    <div class="dice">
+      <h2 style="color: gray;">Player 2</h2>
+      <img id="dice2" src="images/dice.webp" alt="Dice 2">
+    </div>
+  </div>
+
+  <button onclick="rollDice()">Roll Dice</button>
+  <p id="result"></p>
+
+  <div class="rules">
+    <h2>⌛DICE GAME RULES⌛</h2>
+    <ul>
+      <li>The game is played between two players</li>
+      <li>Each player rolls one die(number range from 1 to 6).</li>
+      <li>The player with the higher number wins the round.</li>
+      <li>If both player roll the<b>same number,</b>the result is<b>Draw.</b></li>
+      <li>Dice numbers meaning:
+         <br>
+         👀1 => Smallest number
+         <br>
+         👀6 => Largest number
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    function rollDice() {
+      const player1 = Math.floor(Math.random() * 6) + 1;
+      const player2 = Math.floor(Math.random() * 6) + 1;
+
+      // Correct image paths:
+      document.getElementById("dice1").src = `images/dice${player1}.webp`;
+      document.getElementById("dice2").src = `images/dice${player2}.webp`;
+
+      const resultEl = document.getElementById("result");
+      if (player1 > player2) {
+        resultEl.innerText = "🎉 Player 1 Wins!";
+      } else if (player2 > player1) {
+        resultEl.innerText = "🎉 Player 2 Wins!";
+      } else {
+        resultEl.innerText = "😮 It's a Draw!";
+      }
+    }
+  </script>
+</body>
+</html>
